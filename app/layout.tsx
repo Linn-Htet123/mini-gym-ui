@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "DashBoard - LoveMemora",
-  description: "DashBoard for LoveMemora application",
+  title: "Mini GYM",
+  description: "Mini Gym",
 };
 
 export default function RootLayout({

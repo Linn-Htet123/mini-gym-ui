@@ -3,10 +3,10 @@
 
 import {
   createContext,
+  useContext,
   useEffect,
   useState,
   ReactNode,
-  useContext,
 } from "react";
 import { User, AuthState } from "@/types/auth.types";
 import { authHelper } from "@/helper/auth.helper";
@@ -16,6 +16,7 @@ interface AuthContextType extends AuthState {
   logout: () => void;
   isAdmin: boolean;
   isMember: boolean;
+  isLoading: boolean;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -26,10 +27,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     token: null,
     isAuthenticated: false,
   });
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
+    // Load auth state from localStorage on mount
     const auth = authHelper.getAuth();
     setAuthState(auth);
+    setIsLoading(false);
   }, []);
 
   const login = (token: string, user: User) => {
@@ -48,7 +52,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       token: null,
       isAuthenticated: false,
     });
-    window.location.href = "/login";
   };
 
   const value: AuthContextType = {
@@ -57,6 +60,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     logout,
     isAdmin: authState.user?.role === "admin",
     isMember: authState.user?.role === "member",
+    isLoading,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

@@ -1,10 +1,23 @@
 import { authHelper } from "@/helper/auth.helper";
 import { api } from "@/lib/axios";
-import { LoginCredentials, LoginResponse } from "@/types/auth.types";
+import {
+  LoginCredentials,
+  LoginResponse,
+  MemberRegistrationData,
+  MemberRegistrationResponse,
+} from "@/types/auth.types";
 
 export const authService = {
   login: async (credentials: LoginCredentials) => {
     const response = await api.post<LoginResponse>("/auth/login", credentials);
+    return response.data;
+  },
+
+  registerMember: async (data: MemberRegistrationData) => {
+    const response = await api.post<MemberRegistrationResponse>(
+      "/members/create",
+      data
+    );
     return response.data;
   },
 
