@@ -11,7 +11,6 @@ export const api = axios.create({
 
 api.interceptors.request.use(
   (config) => {
-    // Add auth token if available
     const token = window.localStorage.getItem("token");
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
@@ -21,13 +20,13 @@ api.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
-// Response interceptor
 api.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response?.status === 401) {
-      // Handle unauthorized
-      console.error("Unauthorized");
+      window.localStorage.removeItem("token");
+      window.localStorage.removeItem("user");
+      window.location.href = "/login";
     }
     return Promise.reject(error);
   }

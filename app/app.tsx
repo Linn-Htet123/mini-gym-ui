@@ -1,4 +1,5 @@
 "use client";
+import { AuthProvider } from "@/hooks/useAuth";
 import { QueryProvider } from "@/providers/tanstackQuery";
 
 export const App = ({
@@ -6,5 +7,9 @@ export const App = ({
 }: Readonly<{
   children: React.ReactNode;
 }>) => {
-  return <QueryProvider>{children}</QueryProvider>;
+  return (
+    <QueryProvider>
+      <AuthProvider>{children}</AuthProvider>
+    </QueryProvider>
+  );
 };
