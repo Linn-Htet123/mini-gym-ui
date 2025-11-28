@@ -225,15 +225,15 @@ export default function MemberRegisterPage() {
                     <>Create Account</>
                   )}
                 </Button>
-                <Button
-                  variant="outline"
-                  className="w-full"
-                  onClick={() => router.push("/login")}
-                >
-                  Login here
-                </Button>
               </form>
             </Form>
+            <Button
+              variant="outline"
+              className="w-full mt-3"
+              onClick={() => router.push("/login")}
+            >
+              Login here
+            </Button>
           </CardContent>
         </Card>
       </div>

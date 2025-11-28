@@ -13,7 +13,7 @@ const FileDropZone: React.FC<FileDropZoneProps> = ({ file, onChange }) => {
     <div className="flex flex-col space-y-2">
       <label
         htmlFor="file-upload"
-        className="cursor-pointer bg-muted hover:bg-muted/80 text-muted-foreground px-4 py-2 rounded-md border border-border flex items-center justify-center gap-2 text-sm font-medium"
+        className="bg-blue-50 hover:bg-blue-100 cursor-pointer  text-muted-foreground px-4 py-2 rounded-md border border-border flex items-center justify-center gap-2 text-sm font-medium"
       >
         {file ? "Change Screenshot" : "Upload Screenshot"}
         {file && (

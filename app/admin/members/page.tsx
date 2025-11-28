@@ -70,53 +70,137 @@ export default function AdminMembersPage() {
                   <TableCell>{m.phone}</TableCell>
                   <TableCell>{m.email}</TableCell>
 
-                  {/* SUBSCRIPTIONS LIST */}
                   <TableCell>
-                    {m.subscriptions && m.subscriptions.length > 0 ? (
-                      <div className="space-y-1">
-                        {m.subscriptions.map((sub: any) => (
-                          <div key={sub.id}>
-                            <Badge
-                              className={
-                                sub.status === "active"
-                                  ? "bg-green-600 text-white"
-                                  : "bg-gray-300 text-black"
-                              }
-                            >
-                              {sub.packageTitle}
-                            </Badge>
+                    <div className="space-y-2">
+                      {/* Membership Section */}
+                      {(m.activeSubscription ||
+                        m.subscriptions?.length > 0) && (
+                        <div>
+                          <p className="font-semibold text-sm mb-1">
+                            Membership
+                          </p>
+                          <div className="flex flex-wrap gap-2">
+                            {m.activeSubscription && (
+                              <Badge className="bg-green-600 text-white">
+                                {m.activeSubscription.packageTitle} (Active)
+                              </Badge>
+                            )}
+
+                            {m.subscriptions?.map((sub: any) => (
+                              <Badge
+                                key={sub.id}
+                                className={
+                                  sub.status === "active"
+                                    ? "bg-green-600 text-white"
+                                    : "bg-gray-300 text-black"
+                                }
+                              >
+                                {sub.packageTitle}
+                              </Badge>
+                            ))}
                           </div>
-                        ))}
-                      </div>
-                    ) : (
-                      <Badge className="bg-gray-300 text-black">No Plan</Badge>
-                    )}
+                        </div>
+                      )}
+
+                      {/* Trainer Section */}
+                      {m.trainerSubscriptions?.length > 0 && (
+                        <div>
+                          <p className="font-semibold text-sm mb-1">Trainer</p>
+                          <div className="flex flex-wrap gap-2">
+                            {m.trainerSubscriptions.map((ts: any) => (
+                              <Badge
+                                key={ts.id}
+                                className="bg-blue-600 text-white"
+                              >
+                                {ts.trainerName}
+                              </Badge>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      {/* No Plan */}
+                      {!m.activeSubscription &&
+                        (!m.subscriptions || m.subscriptions.length === 0) &&
+                        (!m.trainerSubscriptions ||
+                          m.trainerSubscriptions.length === 0) && (
+                          <Badge className="bg-gray-300 text-black">
+                            No Plan
+                          </Badge>
+                        )}
+                    </div>
                   </TableCell>
 
+                  {/* ------------------- DUE DATE COLUMN ------------------- */}
                   <TableCell>
-                    {m.subscriptions && m.subscriptions.length > 0 ? (
-                      <div className="space-y-1">
-                        {m.subscriptions.map((sub: any) => (
-                          <div key={sub.id}>
-                            {new Date(sub.endDate).toLocaleDateString()}
-                          </div>
-                        ))}
-                      </div>
-                    ) : (
-                      "-"
-                    )}
+                    <div className="space-y-2 text-sm">
+                      {/* Active Membership */}
+                      {m.activeSubscription && (
+                        <div>
+                          <span className="font-semibold">Membership:</span>{" "}
+                          {new Date(
+                            m.activeSubscription.endDate
+                          ).toLocaleDateString()}
+                        </div>
+                      )}
+
+                      {/* Old Membership */}
+                      {m.subscriptions?.map((sub: any) => (
+                        <div key={sub.id}>
+                          <span className="font-semibold">Membership:</span>{" "}
+                          {new Date(sub.endDate).toLocaleDateString()}
+                        </div>
+                      ))}
+
+                      {/* Trainer */}
+                      {m.trainerSubscriptions?.map((ts: any) => (
+                        <div key={ts.id}>
+                          <span className="font-semibold">Trainer:</span>{" "}
+                          {new Date(ts.endDate).toLocaleDateString()}
+                        </div>
+                      ))}
+                    </div>
                   </TableCell>
 
+                  {/* ------------------- DAYS LEFT COLUMN ------------------- */}
                   <TableCell>
-                    {m.subscriptions && m.subscriptions.length > 0 ? (
-                      <div className="space-y-1">
-                        {m.subscriptions.map((sub: any) => (
-                          <div key={sub.id}>{sub.daysRemaining}</div>
-                        ))}
-                      </div>
-                    ) : (
-                      "-"
-                    )}
+                    <div className="space-y-2">
+                      {/* Active Subscription */}
+                      {m.activeSubscription && (
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs text-muted-foreground">
+                            Active:
+                          </span>
+                          <Badge className="bg-green-600 text-white">
+                            {m.activeSubscription.daysRemaining} days
+                          </Badge>
+                        </div>
+                      )}
+
+                      {/* Other Subscriptions */}
+                      {m.subscriptions?.map((sub: any) => (
+                        <div key={sub.id} className="flex items-center gap-2">
+                          <span className="text-xs text-muted-foreground">
+                            Plan:
+                          </span>
+                          <Badge className="bg-gray-300 text-black">
+                            {sub.daysRemaining} days
+                          </Badge>
+                        </div>
+                      ))}
+
+                      {/* Trainer Subscriptions */}
+                      {m.trainerSubscriptions?.map((ts: any) => (
+                        <div key={ts.id} className="flex items-center gap-2">
+                          <span className="text-xs text-muted-foreground">
+                            Trainer:
+                          </span>
+                          <Badge className="bg-blue-600 text-white">
+                            {ts.daysRemaining} days
+                          </Badge>
+                        </div>
+                      ))}
+                    </div>
                   </TableCell>
                 </TableRow>
               ))

@@ -11,21 +11,30 @@ import {
   TableBody,
   TableCell,
 } from "@/components/ui/table";
-import { useGetMembershipPackageList } from "@/hooks/useMembershipPackage";
-import { CreatePackageModal } from "@/components/admin/CreatePackageModal";
-import { convertDaysToMonthDays } from "@/lib/utils";
 
+import {
+  useGetMembershipPackageList,
+  useUpdateMembershipPackageStatus,
+} from "@/hooks/useMembershipPackage";
+
+import { CreatePackageModal } from "@/components/admin/CreatePackageModal";
+import { EditPackageModal } from "@/components/admin/EditPackageModal";
+import { Skeleton } from "@/components/ui/skeleton";
+import { convertDaysToMonthDays } from "@/lib/utils";
 export default function MembershipPackageListPage() {
   const [page, setPage] = useState(1);
   const limit = 10;
 
   const [search, setSearch] = useState("");
+  const [editData, setEditData] = useState<any | null>(null);
 
   const { data, isLoading } = useGetMembershipPackageList({
     page,
     limit,
     search,
   });
+
+  const updateStatusMutation = useUpdateMembershipPackageStatus();
 
   const packages = data?.data || [];
   const totalPages = data?.totalPages || 1;
@@ -54,39 +63,72 @@ export default function MembershipPackageListPage() {
               <TableHead>Registrations</TableHead>
               <TableHead>Subscriptions</TableHead>
               <TableHead>Status</TableHead>
+              <TableHead>Actions</TableHead>
             </TableRow>
           </TableHeader>
 
           <TableBody>
             {isLoading ? (
               <TableRow>
-                <TableCell colSpan={6} className="text-center py-6">
-                  Loading...
+                <TableCell colSpan={7} className="text-center py-6">
+                  <div className="space-y-2">
+                    <Skeleton className="h-4 w-48 mx-auto" />
+                    <Skeleton className="h-4 w-64 mx-auto" />
+                  </div>
                 </TableCell>
               </TableRow>
             ) : packages.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={6} className="text-center py-6">
+                <TableCell colSpan={7} className="text-center py-6">
                   No packages found
                 </TableCell>
               </TableRow>
             ) : (
               packages.map((pkg: any) => (
                 <TableRow key={pkg.id}>
-                  <TableCell>{pkg.title}</TableCell>
-                  <TableCell>{pkg.price} MMK</TableCell>
+                  <TableCell className="font-medium">{pkg.title}</TableCell>
+
+                  <TableCell>{pkg.price.toLocaleString()} MMK</TableCell>
+
                   <TableCell>
-                    {pkg.duration_days} days (
-                    {convertDaysToMonthDays(pkg.duration_days)})
+                    {pkg.duration_days} days{" "}
+                    <span className="text-sm text-muted-foreground">
+                      ({convertDaysToMonthDays(pkg.duration_days)})
+                    </span>
                   </TableCell>
+
                   <TableCell>{pkg.registration_count}</TableCell>
                   <TableCell>{pkg.subscription_count}</TableCell>
+
                   <TableCell>
                     {pkg.is_active ? (
                       <span className="text-green-600 font-medium">Active</span>
                     ) : (
                       <span className="text-red-600 font-medium">Inactive</span>
                     )}
+                  </TableCell>
+
+                  <TableCell className="flex gap-2">
+                    <Button
+                      size="sm"
+                      variant={pkg.is_active ? "secondary" : "default"}
+                      onClick={() =>
+                        updateStatusMutation.mutate({
+                          id: pkg.id,
+                          is_active: !pkg.is_active,
+                        })
+                      }
+                    >
+                      {pkg.is_active ? "Disable" : "Activate"}
+                    </Button>
+
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => setEditData(pkg)}
+                    >
+                      Edit
+                    </Button>
                   </TableCell>
                 </TableRow>
               ))
@@ -95,7 +137,6 @@ export default function MembershipPackageListPage() {
         </Table>
       </div>
 
-      {/* Pagination */}
       <div className="flex items-center justify-between">
         <Button
           variant="outline"
@@ -117,6 +158,10 @@ export default function MembershipPackageListPage() {
           Next
         </Button>
       </div>
+
+      {editData && (
+        <EditPackageModal data={editData} onClose={() => setEditData(null)} />
+      )}
     </div>
   );
 }

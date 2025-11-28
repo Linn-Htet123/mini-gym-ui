@@ -27,7 +27,9 @@ export function useNotificationSocket(onMessage: (data: any) => void) {
       console.info("New Notification:", data);
       if (isMember) {
         onMessage(data);
-        toast.info(data.title);
+        toast.info(data.title || "New Notification", {
+          description: data.description || "",
+        });
       }
       return;
     });
@@ -36,7 +38,9 @@ export function useNotificationSocket(onMessage: (data: any) => void) {
       console.info("Admin Broadcast:", data);
       if (isAdmin) {
         onMessage(data);
-        toast.info(data.title);
+        toast.info(data.title || "Admin Notification", {
+          description: data.description || "",
+        });
       }
       return;
     });

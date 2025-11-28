@@ -10,7 +10,8 @@ import { cn } from "@/lib/utils";
 import { AuthGuard } from "@/components/AuthGuard";
 
 const navLinks = [
-  { href: "/member/dashboard", label: "Dashboard" },
+  { href: "/member/dashboard", label: "Packages" },
+  { href: "/member/trainers", label: "Trainers" },
   { href: "/member/registrations", label: "My Registrations" },
   { href: "/member/qr", label: "My QR" },
   {

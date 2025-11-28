@@ -19,8 +19,12 @@
 # Install dependencies
 npm install
 
+# Copy .env
+cp .env.example .env
+
 # Run development server
 npm run dev
+
 ```
 
 Open [http://localhost:3000](http://localhost:3000)

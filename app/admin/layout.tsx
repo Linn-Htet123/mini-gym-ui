@@ -10,7 +10,8 @@ import { cn } from "@/lib/utils";
 import { AuthGuard } from "@/components/AuthGuard";
 
 const navLinks = [
-  { href: "/admin/dashboard", label: "Dashboard" },
+  { href: "/admin/dashboard", label: "Packages" },
+  { href: "/admin/trainers", label: "Trainers" },
   { href: "/admin/registrations", label: "Registrations" },
   { href: "/admin/members", label: "Members" },
   { href: "/admin/check-in", label: "Check In" },
@@ -95,7 +96,7 @@ const MemberDashboardLayout = ({ children }: { children: React.ReactNode }) => {
                     : "text-gray-700 hover:text-gray-900"
                 )}
               >
-                {link.label}
+                {link.icon ? "Notifications" : link.label}
               </Link>
             ))}
 

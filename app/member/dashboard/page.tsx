@@ -18,6 +18,7 @@ import { useMemberPackageRegistration } from "@/hooks/useMemberRegistration";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
 import FileDropZone from "@/components/ui/filedropzone";
+import KPayInfo from "@/components/KpayInfo";
 
 const MemberDashbBoardPage = () => {
   const { data, isLoading, isError } = useActiveMembershipPackages();
@@ -128,6 +129,9 @@ const MemberDashbBoardPage = () => {
               <CardTitle>Complete Purchase</CardTitle>
               <CardDescription>
                 Upload payment screenshot for{" "}
+                <div className="my-3">
+                  <KPayInfo phone="0912345678" name="KBZ Pay Name" />
+                </div>
                 <strong>{selectedPackage.title}</strong>
               </CardDescription>
             </CardHeader>

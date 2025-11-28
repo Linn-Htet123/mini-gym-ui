@@ -73,7 +73,6 @@ export function CreatePackageModal() {
 
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-            {/* TITLE */}
             <FormField
               control={form.control}
               name="title"
@@ -90,7 +89,6 @@ export function CreatePackageModal() {
               )}
             />
 
-            {/* DESCRIPTION */}
             <FormField
               control={form.control}
               name="description"
@@ -110,7 +108,6 @@ export function CreatePackageModal() {
               )}
             />
 
-            {/* PRICE */}
             <FormField
               control={form.control}
               name="price"
@@ -127,7 +124,6 @@ export function CreatePackageModal() {
               )}
             />
 
-            {/* DURATION DAYS */}
             <FormField
               control={form.control}
               name="duration_days"

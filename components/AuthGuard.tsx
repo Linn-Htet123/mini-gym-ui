@@ -21,20 +21,17 @@ export function AuthGuard({
   useEffect(() => {
     if (isLoading) return;
 
-    // Not authenticated - redirect to login
     if (!isAuthenticated) {
       router.push(redirectTo);
       return;
     }
 
-    // Check role-based access
     if (requiredRole && user?.role !== requiredRole) {
       router.push("/unauthorized");
       return;
     }
   }, [isAuthenticated, user, requiredRole, router, redirectTo, isLoading]);
 
-  // Show loading state while checking auth
   if (isLoading || !isAuthenticated) {
     return (
       <div className="min-h-screen flex items-center justify-center">

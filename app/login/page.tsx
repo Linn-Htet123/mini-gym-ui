@@ -7,7 +7,6 @@ import { useLogin } from "@/hooks/useAuthMutation";
 import { Card, CardHeader, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -26,7 +25,7 @@ import { GuestGuard } from "@/components/GuestGuard";
 
 export default function LoginPage() {
   const router = useRouter();
-  const { isAuthenticated, user } = useAuth();
+  const { isAuthenticated, user, isLoading } = useAuth();
   const loginMutation = useLogin();
 
   const form = useForm<z.infer<typeof loginSchema>>({
@@ -38,7 +37,7 @@ export default function LoginPage() {
   });
 
   useEffect(() => {
-    if (isAuthenticated && user) {
+    if (!isLoading && isAuthenticated && user) {
       router.push(
         user.role === "admin" ? "/admin/dashboard" : "/member/dashboard"
       );
@@ -58,16 +57,6 @@ export default function LoginPage() {
           </CardHeader>
 
           <CardContent>
-            {loginMutation.isError && (
-              <Alert variant="destructive" className="mb-4">
-                <AlertTitle>Error</AlertTitle>
-                <AlertDescription>
-                  {(loginMutation.error as any)?.response?.data?.message ||
-                    "Login failed"}
-                </AlertDescription>
-              </Alert>
-            )}
-
             <Form {...form}>
               <form
                 onSubmit={form.handleSubmit(onSubmit)}
@@ -120,11 +109,11 @@ export default function LoginPage() {
                 >
                   {loginMutation.isPending ? "Logging in..." : "Login"}
                 </Button>
-                <Button className="w-full" variant={"outline"}>
-                  <Link href="/register/member">Register as member</Link>
-                </Button>
               </form>
             </Form>
+            <Button className="w-full mt-4" variant={"outline"}>
+              <Link href="/register/member">Register as member</Link>
+            </Button>
           </CardContent>
         </Card>
       </div>
